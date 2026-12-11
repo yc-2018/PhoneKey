@@ -41,6 +41,11 @@ body,
   overflow: hidden;
 }
 
+/* 窗口本身不再由系统绘制阴影，四周留出透明边距让 .app-shell 的投影完整显示 */
+#root {
+  padding: 18px;
+}
+
 body {
   color: var(--text);
   font-size: 13px;
@@ -86,7 +91,8 @@ input {
     radial-gradient(90% 70% at 0% 100%, rgba(61, 220, 151, 0.05), transparent 60%),
     linear-gradient(160deg, #0c0f16 0%, #080a0f 45%, #090b11 100%);
   box-shadow:
-    0 22px 70px rgba(0, 0, 0, 0.62),
+    0 4px 16px rgba(0, 0, 0, 0.55),
+    0 1px 3px rgba(0, 0, 0, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.045);
   user-select: none;
 }
@@ -1534,7 +1540,7 @@ input[type="range"]::-moz-range-thumb {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-height: calc(100vh - 56px);
+  max-height: 100%;
   padding: 16px;
   border: 1px solid rgba(255, 255, 255, 0.11);
   border-radius: 17px;
@@ -2210,7 +2216,7 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
-@media (max-height: 700px) {
+@media (max-height: 736px) {
   .titlebar {
     flex-basis: 58px;
   }
@@ -2254,7 +2260,8 @@ input[type="range"]::-moz-range-thumb {
     radial-gradient(90% 70% at 0% 100%, rgba(61, 220, 151, 0.06), transparent 60%),
     linear-gradient(160deg, #f8f9fd 0%, #eef1f8 48%, #f3f5fa 100%);
   box-shadow:
-    0 22px 70px rgba(23, 32, 56, 0.22),
+    0 4px 16px rgba(23, 32, 56, 0.18),
+    0 1px 3px rgba(23, 32, 56, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
